@@ -19,7 +19,7 @@ class QuoteController extends Controller
 
         if (! empty($validated['q'])) {
             $search = $validated['q'];
-            $query->where('text', 'like', "%{$search}%");
+            $query->whereLike('text', "%{$search}%");
         }
 
         $quotes = $query->latest('id')->paginate(10)->withQueryString();
