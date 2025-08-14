@@ -18,4 +18,16 @@ class Quote extends Model
     protected $fillable = [
         'text',
     ];
+
+    /**
+     * Scope a query to search by text.
+     */
+    public function scopeSearch($query, ?string $term)
+    {
+        if ($term === null || $term === '') {
+            return $query;
+        }
+
+        return $query->where('text', 'like', "%{$term}%");
+    }
 }
